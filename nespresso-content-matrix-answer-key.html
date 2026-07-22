@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nespresso · Content Marketing Mix — facilitator's reference plot</title>
+<style>
+:root{
+  --espresso:#16110E; --grounds:#221A16; --grounds-2:#2C2320;
+  --crema:#EDE2D2; --aluminium:#9C8F84; --aluminium-dim:#6A5F58; --copper:#C08552;
+  --entertain:#5FB878; --inspire:#E8615A; --educate:#4FA3D9; --convince:#E2AC48;
+  --display:"Futura","Century Gothic","Avenir Next","Helvetica Neue",sans-serif;
+  --body:"Helvetica Neue",Arial,system-ui,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--espresso);color:var(--crema);font-family:var(--body);font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+.shell{max-width:1560px;margin:0 auto;padding:18px 20px 28px}
+
+header.top{display:flex;align-items:flex-end;gap:22px;flex-wrap:wrap;padding-bottom:14px;margin-bottom:16px;border-bottom:1px solid var(--grounds-2)}
+.brandline{display:flex;align-items:center;gap:12px}
+.capsule-mark{width:22px;height:26px;flex:none}
+h1{font-family:var(--display);font-weight:300;text-transform:uppercase;letter-spacing:.32em;font-size:16px;margin:0;line-height:1.2}
+h1 span{display:block;letter-spacing:.14em;font-size:11px;color:var(--aluminium);margin-top:5px;text-transform:none}
+.reveal{margin-left:auto;display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.reveal .lbl{font-family:var(--display);font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--aluminium);margin-right:4px}
+.reveal button{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:6px 11px;border-radius:999px;border:1px solid var(--grounds-2);color:var(--aluminium)}
+.reveal button[aria-pressed="true"]{background:var(--copper);border-color:var(--copper);color:#1a1209}
+.reveal button:hover{border-color:var(--aluminium-dim)}
+
+.board{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:start}
+.panel{background:var(--grounds);border:1px solid var(--grounds-2);border-radius:14px;padding:15px}
+.panel h2{font-family:var(--display);font-weight:300;text-transform:uppercase;letter-spacing:.24em;font-size:11px;margin:0 0 3px}
+.panel .sub{font-size:11.5px;color:var(--aluminium);margin:0 0 12px;line-height:1.45}
+
+.gridwrap{display:grid;grid-template-columns:22px minmax(0,1fr);grid-template-rows:minmax(0,1fr) 24px;gap:8px}
+.ax-y{grid-column:1;grid-row:1;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:2px 0}
+.ax-y span{writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--display);font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--aluminium)}
+.ax-y .rail{flex:1;width:1px;background:linear-gradient(var(--aluminium-dim),transparent);margin:8px 0}
+.ax-x{grid-column:2;grid-row:2;display:flex;align-items:center;gap:10px}
+.ax-x span{font-family:var(--display);font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--aluminium)}
+.ax-x .rail{flex:1;height:1px;background:linear-gradient(90deg,var(--aluminium-dim),var(--copper))}
+
+#grid{grid-column:2;grid-row:1;position:relative;border:1px solid var(--grounds-2);border-radius:12px;background:var(--grounds);overflow:hidden;height:min(78vh,820px);min-height:580px;touch-action:none}
+.quad{position:absolute;width:50%;height:50%}
+.quad::before{content:"";position:absolute;width:0;height:0;border-style:solid}
+.quad .qlabel{position:absolute;font-family:var(--display);font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;white-space:nowrap}
+.quad .qcount{position:absolute;font-family:var(--mono);font-size:11px;color:var(--aluminium)}
+#q-entertain{left:0;top:0;background:rgba(95,184,120,.055)}
+#q-inspire{right:0;top:0;background:rgba(232,97,90,.055)}
+#q-educate{left:0;bottom:0;background:rgba(79,163,217,.055)}
+#q-convince{right:0;bottom:0;background:rgba(226,172,72,.055)}
+#q-entertain::before{top:0;left:0;border-width:44px 44px 0 0;border-color:var(--entertain) transparent transparent transparent}
+#q-inspire::before{top:0;right:0;border-width:0 44px 44px 0;border-color:transparent var(--inspire) transparent transparent}
+#q-educate::before{bottom:0;left:0;border-width:44px 0 0 44px;border-color:transparent transparent transparent var(--educate)}
+#q-convince::before{bottom:0;right:0;border-width:0 0 44px 44px;border-color:transparent transparent var(--convince) transparent}
+#q-entertain .qlabel{top:14px;left:52px;color:var(--entertain)}
+#q-inspire .qlabel{top:14px;right:52px;color:var(--inspire)}
+#q-educate .qlabel{bottom:14px;left:52px;color:var(--educate)}
+#q-convince .qlabel{bottom:14px;right:52px;color:var(--convince)}
+#q-entertain .qcount{top:32px;left:52px}
+#q-inspire .qcount{top:32px;right:52px}
+#q-educate .qcount{bottom:32px;left:52px}
+#q-convince .qcount{bottom:32px;right:52px}
+.crosshair{position:absolute;background:var(--grounds-2)}
+.crosshair.v{left:50%;top:0;bottom:0;width:1px}
+.crosshair.h{top:50%;left:0;right:0;height:1px}
+
+.chip{
+  position:absolute;transform:translate(-50%,-50%);z-index:3;
+  display:flex;align-items:center;gap:7px;text-align:left;white-space:nowrap;
+  background:var(--espresso);border:1px solid #3A2F2A;border-radius:999px;
+  padding:5px 11px 5px 8px;font-size:12px;color:var(--crema);
+  box-shadow:0 3px 12px rgba(0,0,0,.42);touch-action:none;user-select:none;-webkit-user-select:none;
+  transition:opacity .28s,transform .14s,box-shadow .14s;
+}
+.chip .cap{width:10px;height:12px;flex:none}
+.chip.q-entertain{border-color:var(--entertain)} .chip.q-entertain .cap{color:var(--entertain)}
+.chip.q-inspire{border-color:var(--inspire)}    .chip.q-inspire .cap{color:var(--inspire)}
+.chip.q-educate{border-color:var(--educate)}    .chip.q-educate .cap{color:var(--educate)}
+.chip.q-convince{border-color:var(--convince)}  .chip.q-convince .cap{color:var(--convince)}
+.chip.i-3{border-width:3px;font-weight:600}
+.chip.i-2{border-width:2px}
+.chip.hidden{opacity:0;pointer-events:none}
+.chip.sel{box-shadow:0 0 0 2px var(--copper),0 6px 18px rgba(0,0,0,.5);z-index:10}
+.chip:hover{transform:translate(-50%,-50%) scale(1.045)}
+.chip:focus-visible{outline:2px solid var(--copper);outline-offset:3px}
+.chip .dots{display:flex;gap:2px;margin-left:1px}
+.chip .dots i{width:3px;height:3px;border-radius:99px;background:currentColor;opacity:.4;display:block}
+.chip.i-1 .dots i:nth-child(1),.chip.i-2 .dots i:nth-child(-n+2),.chip.i-3 .dots i{opacity:1}
+
+/* right rail */
+.why{border:1px solid var(--grounds-2);border-radius:11px;padding:13px;background:var(--espresso);min-height:132px}
+.why .nm{font-family:var(--display);letter-spacing:.14em;text-transform:uppercase;font-size:11.5px;margin-bottom:3px}
+.why .meta{font-family:var(--mono);font-size:10.5px;color:var(--aluminium);margin-bottom:9px}
+.why p{margin:0;font-size:12.5px;line-height:1.55;color:var(--crema)}
+.why .placeholder{color:var(--aluminium);font-size:12.5px;line-height:1.55}
+
+.key{display:flex;flex-wrap:wrap;gap:9px;margin-top:13px;font-size:10.5px;color:var(--aluminium)}
+.key i{display:inline-block;width:14px;border-top:1px solid var(--aluminium);vertical-align:middle;margin-right:5px}
+.key i.w2{border-top-width:2px} .key i.w3{border-top-width:3px}
+
+.gaps{margin-top:15px;border-top:1px solid var(--grounds-2);padding-top:13px}
+.gaps h3{font-family:var(--display);font-weight:300;letter-spacing:.22em;text-transform:uppercase;font-size:10.5px;margin:0 0 4px;color:var(--copper)}
+.gaps .sub{margin-bottom:10px}
+.gaps ul{list-style:none;margin:0;padding:0}
+.gaps li{border-left:1px solid var(--grounds-2);padding:0 0 11px 11px;margin-bottom:0;font-size:12px;line-height:1.5}
+.gaps li:last-child{padding-bottom:0}
+.gaps li b{display:block;color:var(--crema);font-weight:600;margin-bottom:2px}
+.gaps li span{color:var(--aluminium)}
+
+.foot{margin-top:16px;font-size:11px;color:var(--aluminium-dim);line-height:1.55;border-top:1px solid var(--grounds-2);padding-top:12px}
+.printbtn{margin-top:12px;width:100%;padding:9px;border:1px solid var(--grounds-2);border-radius:9px;font-size:12px}
+.printbtn:hover{border-color:var(--aluminium-dim)}
+
+@media (max-width:1080px){ .board{grid-template-columns:minmax(0,1fr)} #grid{height:72vh} }
+@media (max-width:640px){ h1{font-size:12px;letter-spacing:.22em} .chip{font-size:10.5px;padding:4px 8px 4px 6px} }
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{
+  body{background:#fff;color:#111}
+  .reveal,.printbtn{display:none!important}
+  .board{display:block}
+  #grid{background:#fff;border-color:#999;height:660px}
+  .chip{background:#fff;color:#111;box-shadow:none}
+  .panel{border-color:#ccc;margin-top:16px;page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<header class="top">
+  <div class="brandline">
+    <svg class="capsule-mark" viewBox="0 0 22 26" aria-hidden="true">
+      <path d="M3 2h16l-3.2 19.5a3 3 0 0 1-3 2.5H9.2a3 3 0 0 1-3-2.5L3 2Z" fill="none" stroke="#C08552" stroke-width="1.6"/>
+      <path d="M3 7.6h16" stroke="#C08552" stroke-width="1.1" opacity=".55"/>
+    </svg>
+    <h1>Facilitator's Reference Plot
+      <span>Nespresso — a defensible answer, not the only one. Click any format for the reasoning.</span>
+    </h1>
+  </div>
+  <div class="reveal" role="group" aria-label="Reveal quadrants">
+    <span class="lbl">Reveal</span>
+    <button data-r="none">Hide all</button>
+    <button data-r="entertain">Entertain</button>
+    <button data-r="inspire">Inspire</button>
+    <button data-r="educate">Educate</button>
+    <button data-r="convince">Convince</button>
+    <button data-r="all" aria-pressed="true">All</button>
+  </div>
+</header>
+
+<div class="board">
+  <div class="gridwrap">
+    <div class="ax-y"><span>Emotional</span><div class="rail"></div><span>Rational</span></div>
+    <div id="grid">
+      <div class="quad" id="q-entertain"><div class="qlabel">Entertain</div><div class="qcount" data-count="entertain">0</div></div>
+      <div class="quad" id="q-inspire"><div class="qlabel">Inspire</div><div class="qcount" data-count="inspire">0</div></div>
+      <div class="quad" id="q-educate"><div class="qlabel">Educate</div><div class="qcount" data-count="educate">0</div></div>
+      <div class="quad" id="q-convince"><div class="qlabel">Convince</div><div class="qcount" data-count="convince">0</div></div>
+      <div class="crosshair v"></div><div class="crosshair h"></div>
+    </div>
+    <div class="ax-x"><span>Awareness</span><div class="rail"></div><span>Purchase</span></div>
+  </div>
+
+  <div class="panel">
+    <h2>Why it sits there</h2>
+    <p class="sub">Drag any chip to move it — the plot is editable, so you can argue with it live.</p>
+    <div class="why" id="why">
+      <div class="placeholder">Pick a format on the grid. Each one carries a short note on why it lands where it does, and how heavily Nespresso actually invests in it.</div>
+    </div>
+    <div class="key">
+      <span><i></i>Testing</span><span><i class="w2"></i>Regular</span><span><i class="w3"></i>Flagship</span>
+    </div>
+
+    <div class="gaps">
+      <h3>What isn't on the board</h3>
+      <p class="sub">The formats Nespresso barely uses. This is usually where the seminar earns its keep.</p>
+      <ul id="gapList"></ul>
+    </div>
+
+    <p class="foot">Positions reflect Nespresso's publicly visible content as of mid-2026 and are a teaching reference, not company data. Markets differ: the UK, US and Swiss sites publish noticeably different mixes, which is itself worth a question.</p>
+    <button class="printbtn" id="printBtn">Print this plot</button>
+  </div>
+</div>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+var CAP='<svg class="cap" viewBox="0 0 22 26" aria-hidden="true"><path d="M3 2h16l-3.2 19.5a3 3 0 0 1-3 2.5H9.2a3 3 0 0 1-3-2.5L3 2Z" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+
+/* x: 0 = awareness → 100 = purchase.  y: 0 = emotional → 100 = rational.  lv: 1 testing, 2 regular, 3 flagship */
+var DATA=[
+ /* ENTERTAIN */
+ {n:"Instagram & TikTok reels",x:19,y:20,lv:3,w:"The widest-reach thing Nespresso makes. Pure top-of-funnel: aesthetic pours, machine close-ups, seasonal drinks. Almost no selling, which is why it sits far left."},
+ {n:"Branded videos",x:28,y:30,lv:2,w:"Craft films about roasting, aroma and boutique ritual. Emotional and brand-building, but they do start nudging preference — hence just right of the reels."},
+ {n:"Competitions",x:31,y:16,lv:1,w:"Seasonal giveaways and limited-edition draws. Cheap reach and list-building, run sporadically rather than as a programme."},
+ {n:"Coffee quiz",x:36,y:41,lv:2,w:"'Find your taste profile' quizzes. Playful entry point, but it quietly collects preference data — which is why it drifts toward the rational line."},
+ {n:"Podcast series",x:24,y:45,lv:1,w:"Origin and craft storytelling in audio. Sits right on the entertain/educate boundary and is the format most inconsistently sustained across markets."},
+ {n:"Virals",x:12,y:14,lv:1,w:"Occasional stunts and meme-adjacent posts. Nespresso rarely chases these — the brand codes are too controlled for genuinely viral content."},
+
+ /* INSPIRE */
+ {n:"George Clooney campaign films",x:63,y:13,lv:3,w:"The single biggest content asset. Running since 2006 and extended with Cruz, Dujardin and Damon. Buys fame and aspiration, and it demonstrably moves machine consideration — so it earns its place well right of centre."},
+ {n:"Celebrity endorsements",x:57,y:22,lv:3,w:"The wider ambassador and creator programme sitting under the Clooney umbrella. Star power at the top, creators seeding cultural relevance below it."},
+ {n:"Reviving Origins documentaries",x:54,y:29,lv:3,w:"Films on restoring coffee farming in Congo, Cuba, Colombia. Purpose storytelling that converts belief into preference — and the format most exposed to accusations of greenwashing, which makes it a good debate anchor."},
+ {n:"Limited edition launch teasers",x:73,y:29,lv:2,w:"Scarcity content around seasonal and origin capsules. Emotional urgency deliberately fired close to the point of purchase."},
+ {n:"Boutique tastings",x:83,y:35,lv:3,w:"The physical content format. Maison Nespresso and boutique tasting bars turn the brand into an experience metres from the till — the highest-converting emotional asset the brand owns."},
+ {n:"Community forums",x:53,y:38,lv:1,w:"Weak spot dressed as a strength. The Nespresso Club is a loyalty scheme, not a community — there is little owned peer-to-peer space, so the brand has to rent it on social."},
+ {n:"Events",x:57,y:44,lv:2,w:"Partnerships, pop-ups and boutique launches. Emotional, mid-funnel, and heavily skewed to flagship cities."},
+
+ /* EDUCATE */
+ {n:"Coffee recipe hub",x:18,y:65,lv:3,w:"The quiet workhorse. Recipes capture huge non-branded search demand ('iced latte at home') and pull people who don't yet own a machine. High volume, low glamour."},
+ {n:"Aroma & intensity chart",x:35,y:70,lv:3,w:"The most distinctive owned asset on the board. The intensity scale turned a subjective product into a comparable system — it teaches, ranges and merchandises all at once."},
+ {n:"Barista technique tutorials",x:27,y:74,lv:2,w:"Frothing, layering, latte art. Builds competence and therefore usage frequency, which is really a retention play dressed as education."},
+ {n:"Coffee origin infographics",x:21,y:63,lv:2,w:"Terroir, altitude, processing method. Supports the premium price story without ever mentioning price."},
+ {n:"Articles",x:16,y:58,lv:2,w:"Editorial coffee culture content. Reliable SEO traffic, low differentiation — any competitor can publish the same thing."},
+ {n:"Capsule recycling guide",x:31,y:87,lv:3,w:"Podback, drop-off points, kerbside schemes. Nespresso's most defensive content: it exists to neutralise the single biggest objection to the whole business model."},
+ {n:"Sustainability / B Corp report",x:11,y:84,lv:3,w:"The Positive Cup, AAA programme, B Corp certification. Long, rational, awareness-stage credibility content — and the material students should read most sceptically."},
+ {n:"Guides",x:24,y:78,lv:2,w:"Descaling, storage, machine care. Post-purchase support content that doubles as reassurance for people still deciding."},
+ {n:"Press releases",x:9,y:75,lv:2,w:"Corporate and trade announcements. Earned-media fuel rather than customer content, so it sits hard left."},
+ {n:"Trend reports",x:15,y:70,lv:1,w:"Occasional coffee-consumption trend pieces. Used for PR pickup more than for customers."},
+
+ /* CONVINCE */
+ {n:"Machine finder tool",x:76,y:67,lv:3,w:"Interactive triage across Original, Vertuo and Professional. The clearest example on the board of content doing a salesperson's job."},
+ {n:"Nespresso & You club emails",x:66,y:57,lv:3,w:"Personalised, high-frequency, and the engine of repeat capsule revenue. Emotional in tone, entirely commercial in function."},
+ {n:"Subscription plan comparison",x:86,y:72,lv:2,w:"Plan tables and commitment options. Late-stage, rational, and where the price objection is actually met."},
+ {n:"Product features",x:74,y:61,lv:2,w:"Specs, sizes, compatibility. Unglamorous and indispensable — most machine purchases end on one of these pages."},
+ {n:"Ratings & reviews",x:85,y:54,lv:2,w:"User reviews on product pages. Borrowed credibility at the moment of decision; Nespresso surfaces them but doesn't build much on top of them."},
+ {n:"Interactive demos",x:72,y:66,lv:2,w:"In-boutique machine demonstrations plus online walkthroughs. The strongest bridge between the physical and digital mix."},
+ {n:"Demo videos",x:67,y:75,lv:2,w:"How a machine actually works, in ninety seconds. Removes the last practical doubt before checkout."},
+ {n:"Machine how-to videos",x:70,y:80,lv:2,w:"Setup, first use, troubleshooting. Ostensibly post-purchase, but heavily watched by people still comparing."},
+ {n:"Loyalty programme offers",x:88,y:62,lv:2,w:"Tiered rewards and member pricing. Content in service of retention economics — the real profit pool in a razor-and-blade model."},
+ {n:"Data sheet & price guide",x:90,y:79,lv:2,w:"Range and price listings. Furthest right on the board: nobody reads this who isn't close to buying."},
+ {n:"Nespresso Professional case studies",x:80,y:86,lv:1,w:"B2B proof for offices and hospitality. Thin relative to the size of the opportunity — the clearest under-served audience in the mix."}
+];
+
+var GAPS=[
+ {t:"Cost-per-cup calculator",w:"Price is the number one objection against beans and rival pods, and there is no tool that meets it head-on. The most conspicuous empty cell on the board."},
+ {t:"Games and playable content",w:"Nothing in the play layer. Directly connected to the brand's documented problem attracting Millennial and Gen Z drinkers."},
+ {t:"An owned community",w:"The Club is a transaction scheme. Peer-to-peer content lives on Reddit and TikTok, where Nespresso has no control of the narrative."},
+ {t:"Webinars, ebooks, whitepapers",w:"Standard B2B formats, largely absent for Nespresso Professional — a whole revenue line running on consumer content."},
+ {t:"Maintenance checklists",w:"Descaling and care exist as prose guides, not as the practical checklists that would drive machine longevity and repeat purchase."},
+ {t:"Widgets and tools for others",w:"No embeddable or partner-facing assets. The brand publishes to its own audience only."}
+];
+
+var QUADS=["entertain","inspire","educate","convince"];
+var QNAME={entertain:"Entertain",inspire:"Inspire",educate:"Educate",convince:"Convince"};
+var LVN={1:"testing",2:"regular",3:"flagship"};
+function quadOf(x,y){ return y<50 ? (x<50?"entertain":"inspire") : (x<50?"educate":"convince"); }
+function esc(s){ return s.replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]}); }
+
+var grid=document.getElementById("grid"), why=document.getElementById("why");
+var reveal="all", sel=null;
+
+DATA.forEach(function(d,i){ d.id="c"+i; });
+
+function build(){
+  DATA.forEach(function(d){
+    var b=document.createElement("button");
+    b.type="button"; b.className="chip"; b.dataset.id=d.id;
+    b.innerHTML=CAP+"<span>"+esc(d.n)+'</span><span class="dots"><i></i><i></i><i></i></span>';
+    b.setAttribute("aria-label",d.n+" — "+QNAME[quadOf(d.x,d.y)]+", "+LVN[d.lv]);
+    grid.appendChild(b);
+    d.el=b;
+  });
+  var ul=document.getElementById("gapList");
+  GAPS.forEach(function(g){
+    var li=document.createElement("li");
+    li.innerHTML="<b>"+esc(g.t)+"</b><span>"+esc(g.w)+"</span>";
+    ul.appendChild(li);
+  });
+  paint();
+}
+
+function paint(){
+  var c={entertain:0,inspire:0,educate:0,convince:0};
+  DATA.forEach(function(d){
+    var q=quadOf(d.x,d.y); c[q]++;
+    var e=d.el;
+    e.className="chip q-"+q+" i-"+d.lv+(d===sel?" sel":"")+((reveal==="all"||reveal===q)?"":" hidden");
+    e.style.left=d.x+"%"; e.style.top=d.y+"%";
+  });
+  QUADS.forEach(function(q){ document.querySelector('[data-count="'+q+'"]').textContent=c[q]; });
+}
+
+function show(d){
+  sel=d;
+  why.innerHTML='<div class="nm">'+esc(d.n)+'</div><div class="meta">'+QNAME[quadOf(d.x,d.y)]+
+    " · "+LVN[d.lv]+" · "+Math.round(d.x)+"% toward purchase</div><p>"+esc(d.w)+"</p>";
+  paint();
+}
+
+/* reveal controls */
+Array.prototype.slice.call(document.querySelectorAll(".reveal button")).forEach(function(b){
+  b.addEventListener("click",function(){
+    reveal=b.dataset.r;
+    document.querySelectorAll(".reveal button").forEach(function(o){ o.setAttribute("aria-pressed",String(o===b)); });
+    paint();
+  });
+});
+
+/* drag to adjust */
+var drag=null;
+grid.addEventListener("pointerdown",function(e){
+  var chip=e.target.closest(".chip"); if(!chip) return;
+  var d=DATA.filter(function(x){return x.id===chip.dataset.id})[0]; if(!d) return;
+  drag={d:d,sx:e.clientX,sy:e.clientY,moved:false};
+  chip.setPointerCapture&&chip.setPointerCapture(e.pointerId);
+  e.preventDefault();
+});
+document.addEventListener("pointermove",function(e){
+  if(!drag) return;
+  if(!drag.moved && Math.abs(e.clientX-drag.sx)<5 && Math.abs(e.clientY-drag.sy)<5) return;
+  drag.moved=true;
+  var r=grid.getBoundingClientRect();
+  drag.d.x=Math.max(4,Math.min(96,(e.clientX-r.left)/r.width*100));
+  drag.d.y=Math.max(4,Math.min(96,(e.clientY-r.top)/r.height*100));
+  paint();
+});
+document.addEventListener("pointerup",function(){
+  if(!drag) return;
+  var d=drag.d, moved=drag.moved; drag=null;
+  show(d);
+});
+
+grid.addEventListener("keydown",function(e){
+  var chip=e.target.closest(".chip"); if(!chip) return;
+  var d=DATA.filter(function(x){return x.id===chip.dataset.id})[0]; if(!d) return;
+  var s=e.shiftKey?8:2, moved=true;
+  if(e.key==="ArrowLeft") d.x=Math.max(4,d.x-s);
+  else if(e.key==="ArrowRight") d.x=Math.min(96,d.x+s);
+  else if(e.key==="ArrowUp") d.y=Math.max(4,d.y-s);
+  else if(e.key==="ArrowDown") d.y=Math.min(96,d.y+s);
+  else moved=false;
+  if(moved){ e.preventDefault(); paint(); chip.focus(); }
+  else if(e.key==="Enter"||e.key===" "){ e.preventDefault(); show(d); }
+});
+
+document.getElementById("printBtn").addEventListener("click",function(){ window.print(); });
+
+build();
+})();
+</script>
+</body>
+</html>
